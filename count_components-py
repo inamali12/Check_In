@@ -1,0 +1,32 @@
+def count_components(n, edges):
+    from collections import defaultdict
+
+    graph = defaultdict(list)
+    for u, v in edges:
+        graph[u].append(v)
+        graph[v].append(u)
+
+    visited = set()
+    
+    def dfs(node):
+        stack = [node]
+        while stack:
+            curr = stack.pop()
+            if curr not in visited:
+                visited.add(curr)
+                for neighbor in graph[curr]:
+                    if neighbor not in visited:
+                        stack.append(neighbor)
+
+    count = 0
+    for i in range(n):
+        if i not in visited:
+            dfs(i)
+            count += 1
+
+    return count
+
+# Example usage
+n = 5
+edges = [[0, 1], [1, 2], [3, 4]]
+print(count_components(n, edges))  # Output: 2
